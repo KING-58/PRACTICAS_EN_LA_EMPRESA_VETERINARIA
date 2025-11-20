@@ -1,0 +1,8 @@
+[build]
+  command = "npm run build"
+  publish = "dist/VETERINARIA_CURIOSIDADES/browser"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
