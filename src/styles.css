@@ -1,34 +1,27 @@
-/* Reset básico */
+/* 🔹 RESET BÁSICO */
 body {
   margin: 0;
   font-family: 'Segoe UI', Roboto, Arial, sans-serif;
-  background-color: #f8fafc;
+  background: linear-gradient(135deg, #ffe6fa, #ece0ff, #cfffff);
   color: #1f2937;
 }
 
-/* 🔹 NAVBAR */
+/* 🔹 NAVBAR (coherente con colores del logo) */
 nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0.75rem 2rem;
   background: white;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 3px solid #702080;
+  box-shadow: 0 4px 12px rgba(112, 32, 128, 0.15);
   position: sticky;
   top: 0;
   z-index: 50;
 }
 
-nav .logo {
-  display: flex;
-  align-items: center;
-  font-size: 1.2rem;
-  font-weight: bold;
-  color: #065f46;
-}
-
 nav .logo img {
-  width: 32px;
+  width: 38px;
   margin-right: 10px;
 }
 
@@ -42,34 +35,32 @@ nav ul {
 
 nav ul li a {
   text-decoration: none;
-  color: #374151;
-  font-weight: 500;
-  transition: color 0.2s;
+  color: #702080;
+  font-weight: 600;
+  transition: all 0.25s ease;
 }
 
 nav ul li a:hover {
-  color: #065f46;
+  color: #E5252A;
+  text-shadow: 0 0 8px rgba(229, 37, 42, 0.3);
 }
 
-nav .actions {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
+/* Botones de la navbar */
 nav button {
-  background: #047857;
+  background: linear-gradient(135deg, #00C4C7, #009aa0);
   color: white;
-  padding: 0.5rem 1.2rem;
+  padding: 0.6rem 1.3rem;
   border: none;
-  border-radius: 0.5rem;
+  border-radius: 8px;
   cursor: pointer;
   font-weight: 600;
-  transition: background 0.3s;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 10px rgba(0, 196, 199, 0.35);
 }
 
 nav button:hover {
-  background: #065f46;
+  transform: scale(1.07);
+  background: linear-gradient(135deg, #00d8db, #00a6ad);
 }
 
 /* 🔹 FILTROS */
@@ -82,35 +73,39 @@ nav button:hover {
 }
 
 .filtros button {
-  padding: 0.5rem 1rem;
+  padding: 0.6rem 1.2rem;
   border-radius: 9999px;
   border: none;
-  background: #e5e7eb;
+  background: #e9e1f3;
   cursor: pointer;
-  font-weight: 500;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #702080;
   transition: all 0.3s;
+  box-shadow: 0 1px 4px rgba(112, 32, 128, 0.2);
 }
 
 .filtros button:hover {
-  background: #d1d5db;
+  background: #d9cff0;
 }
 
 .filtros button.active {
-  background: #047857;
+  background: #702080;
   color: white;
+  box-shadow: 0 4px 12px rgba(112, 32, 128, 0.4);
 }
 
-/* 🔹 SECCIÓN PRODUCTOS */
+/* 🔹 TÍTULO PRINCIPAL */
 h2 {
   text-align: center;
   margin: 2rem 0 1rem;
-  font-size: 2rem;
-  font-weight: bold;
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: #702080;
+  text-shadow: 0 3px 10px rgba(112, 32, 128, 0.2);
 }
 
+/* 🔹 GRID DE PRODUCTOS */
 .productos-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -118,18 +113,21 @@ h2 {
   padding: 0 2rem 4rem;
 }
 
+/* 🔹 TARJETAS DE PRODUCTOS */
 .card {
   background: white;
   border-radius: 1rem;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  box-shadow: 0 5px 15px rgba(112, 32, 128, 0.15);
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: transform 0.2s ease-in-out;
+  transition: transform 0.25s ease;
+  border-top: 5px solid #00C4C7;
 }
 
 .card:hover {
-  transform: translateY(-5px);
+  transform: translateY(-7px);
+  box-shadow: 0 8px 22px rgba(112, 32, 128, 0.25);
 }
 
 .card img {
@@ -138,17 +136,18 @@ h2 {
   object-fit: cover;
 }
 
+/* 🔹 CONTENIDO DE LA TARJETA */
 .card-content {
   padding: 1rem;
-  flex: 1;
   display: flex;
   flex-direction: column;
 }
 
 .card-content h3 {
   margin: 0.5rem 0 0;
-  font-size: 1.1rem;
+  font-size: 1.2rem;
   font-weight: bold;
+  color: #702080;
 }
 
 .card-content p {
@@ -157,68 +156,38 @@ h2 {
   font-size: 0.95rem;
 }
 
+/* 🔹 PRECIO */
 .card-content .precio {
   font-weight: bold;
-  color: #047857;
-  font-size: 1.1rem;
+  font-size: 1.2rem;
+  color: #E5252A;
 }
 
+/* 🔹 BOTÓN */
 .card-content button {
   align-self: flex-end;
-  background: #047857;
+  background: linear-gradient(135deg, #00C4C7, #008f96);
   color: white;
-  padding: 0.5rem 1rem;
+  padding: 0.6rem 1.3rem;
   border: none;
-  border-radius: 0.5rem;
+  border-radius: 8px;
   cursor: pointer;
-  transition: background 0.3s;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 10px rgba(0, 196, 199, 0.35);
 }
 
 .card-content button:hover {
-  background: #065f46;
+  transform: scale(1.07);
 }
 
 /* 🔹 FOOTER */
 footer {
-  background: #111827;
-  color: #d1d5db;
+  background: #702080;
+  color: #f9e6ff;
   padding: 2rem;
   text-align: center;
   margin-top: 3rem;
   font-size: 0.9rem;
+  letter-spacing: 0.5px;
+  box-shadow: 0 -4px 12px rgba(112, 32, 128, 0.25);
 }
-
-
-.filtros {
-  display: flex;
-  justify-content: center;
-  gap: 1rem;
-  flex-wrap: wrap;
-  margin: 2rem 0;
-}
-
-.filtros button {
-  padding: 0.6rem 1.2rem;
-  border-radius: 9999px;
-  border: none;
-  background: #e5e7eb;
-  cursor: pointer;
-  font-weight: 500;
-  font-size: 0.95rem;
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  transition: all 0.3s;
-}
-
-.filtros button:hover {
-  background: #d1d5db;
-}
-
-.filtros button.active {
-  background: #047857;
-  color: white;
-  border: 2px solid #065f46;
-}
-
-

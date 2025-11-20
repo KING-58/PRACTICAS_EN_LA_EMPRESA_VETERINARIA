@@ -10,6 +10,7 @@ import { FormsModule } from '@angular/forms';
   styleUrls: ['./reservas.css']
 })
 export class ReservasComponent {
+
   nombrePropietario = '';
   nombreMascota = '';
   motivo = '';
@@ -22,31 +23,39 @@ export class ReservasComponent {
   firma = '';
   monto: number | null = null;
 
+  mensaje: string | null = null;
+
   reservar() {
-    // ✅ Número de WhatsApp del veterinario
+
     const numero = '51957682140';
 
-    // 📩 Mensaje con formato para enviar a WhatsApp
-    const mensaje = `🐾 *Reserva de Cita - Veterinaria Curiosidades* 🐾
+    let mensajeWhats = `
+RESERVA DE CITA - VETERINARIA CURIOSIDADES
 
-👤 Propietario: ${this.nombrePropietario}
-🐶 Mascota: ${this.nombreMascota}
-📋 Motivo: ${this.motivo}
-🦴 Especie: ${this.especie}
-⚧ Sexo: ${this.sexo}
-🎂 Edad: ${this.edad ?? 'No indicada'}
-🐕 Raza: ${this.raza}
-📅 Fecha: ${this.fecha}
-🕒 Hora: ${this.hora}
-✍️ Firma: ${this.firma}
-💵 Monto adelanto: S/${this.monto ?? 0}
+PROPIETARIO: ${this.nombrePropietario || 'NO INDICADO'}
+MASCOTA: ${this.nombreMascota || 'NO INDICADO'}
 
-📞 Por favor confirmar la cita. ¡Gracias!`;
+MOTIVO DE LA VISITA: ${this.motivo || 'NO INDICADO'}
+ESPECIE: ${this.especie || 'NO INDICADA'}
+SEXO: ${this.sexo || 'NO INDICADO'}
+EDAD: ${this.edad ?? 'NO INDICADA'}
+RAZA: ${this.raza || 'NO INDICADA'}
 
-    // 🔗 Crear el enlace para WhatsApp
-    const url = `https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`;
+FECHA: ${this.fecha || 'NO INDICADA'}
+HORA: ${this.hora || 'NO INDICADA'}
 
-    // 🚀 Abrir WhatsApp en una nueva pestaña
+FIRMA DEL INTERESADO: ${this.firma || 'NO INDICADA'}
+MONTO DE ADELANTO: S/ ${this.monto ?? 0}
+
+POR FAVOR CONFIRMAR LA CITA.
+`;
+
+    // Convertimos TODO a mayúsculas
+    mensajeWhats = mensajeWhats.toUpperCase();
+
+    const url = `https://wa.me/${numero}?text=${encodeURIComponent(mensajeWhats.trim())}`;
     window.open(url, '_blank');
+
+    this.mensaje = 'LA RESERVA HA SIDO ENVIADA POR WHATSAPP. ESPERA LA CONFIRMACIÓN.';
   }
 }

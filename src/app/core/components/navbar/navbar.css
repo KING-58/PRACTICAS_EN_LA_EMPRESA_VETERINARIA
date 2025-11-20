@@ -1,11 +1,11 @@
-/* 🔹 NAVBAR CON DEGRADADO SUAVE */
+/* 🔹 NAVBAR CON DEGRADADO SUAVE BASADO EN EL LOGO */
 nav.navbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0.75rem 2rem;
-  background: linear-gradient(135deg, #dbeafe, #ede9fe); /* celeste pastel → morado pastel */
-  border-bottom: 1px solid #e5e7eb;
+  background: linear-gradient(135deg, #FFE3EC, #E8D4FF); /* rosado pastel → morado pastel */
+  border-bottom: 2px solid #702080; /* morado del logo */
   position: sticky;
   top: 0;
   z-index: 1000;
@@ -13,13 +13,13 @@ nav.navbar {
 
 /* 🔹 LOGO */
 .logo img {
-  width: 220px;
+  width: 500px;
   height: auto;
   object-fit: contain;
   padding: 6px;
   background: #fff;
   border-radius: 12px;
-  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+  box-shadow: 0 6px 18px rgba(112,32,128,0.25); /* sombra morada */
   position: relative;
   z-index: 2;
 }
@@ -37,7 +37,7 @@ nav ul li {
   position: relative;
 }
 
-/* Botones modernos con degradado + sombra */
+/* Botones estilo veterinaria (Morado + Rojo del logo) */
 nav ul li a {
   display: inline-block;
   padding: 0.7rem 1.6rem;
@@ -46,8 +46,8 @@ nav ul li a {
   font-size: 0.95rem;
   color: white;
   border-radius: 12px;
-  background: linear-gradient(135deg, #6366f1, #3b82f6); /* morado → azul */
-  box-shadow: 0 4px 10px rgba(99, 102, 241, 0.3); /* sombra morada */
+  background: linear-gradient(135deg, #702080, #E5252A); /* morado → rojo */
+  box-shadow: 0 4px 12px rgba(112,32,128,0.35);
   position: relative;
   z-index: 2;
   transition: all 0.3s ease;
@@ -65,7 +65,7 @@ nav ul li a::before {
   background: linear-gradient(
     120deg,
     transparent,
-    rgba(255,255,255,0.4),
+    rgba(255,255,255,0.35),
     transparent
   );
   transition: all 0.5s ease;
@@ -77,10 +77,10 @@ nav ul li a:hover::before {
 
 nav ul li a:hover {
   transform: scale(1.07);
-  box-shadow: 0 6px 16px rgba(99, 102, 241, 0.4);
+  box-shadow: 0 6px 16px rgba(229,37,42,0.35); /* sombra rojiza */
 }
 
-/* 🔹 BOTONES DE ACCIONES */
+/* 🔹 BOTONES DE ACCIONES (TURQUESA DEL LOGO) */
 .actions {
   display: flex;
   align-items: center;
@@ -88,7 +88,7 @@ nav ul li a:hover {
 }
 
 .actions .btn {
-  background: linear-gradient(135deg, #10b981, #047857);
+  background: linear-gradient(135deg, #00C4C7, #008f92); /* turquesa */
   color: white;
   padding: 0.55rem 1.3rem;
   border: none;
@@ -96,21 +96,22 @@ nav ul li a:hover {
   cursor: pointer;
   font-weight: 600;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);
+  box-shadow: 0 4px 10px rgba(0,196,199,0.35);
 }
 
 .actions .btn:hover {
   transform: translateY(-2px) scale(1.05);
-  box-shadow: 0 6px 16px rgba(16, 185, 129, 0.45);
+  box-shadow: 0 6px 16px rgba(0,196,199,0.55);
 }
 
+/* 🔹 CARRITO */
 .btn-cart {
   background: transparent;
   border: none;
   font-size: 1.6rem;
   cursor: pointer;
   position: relative;
-  color: #374151;
+  color: #702080; /* morado del logo */
   transition: transform 0.2s;
 }
 
@@ -122,10 +123,31 @@ nav ul li a:hover {
   position: absolute;
   top: -8px;
   right: -10px;
-  background: #ef4444;
+  background: #E5252A; /* rojo del logo */
   color: white;
   font-size: 0.7rem;
   padding: 2px 6px;
   border-radius: 9999px;
   font-weight: bold;
+}
+
+
+.btn-reserva {
+  background: linear-gradient(135deg, #00C4C7, #008f96); /* turquesa del logo */
+  color: white;
+  padding: 0.8rem 1.6rem;
+  border: none;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 196, 199, 0.35);
+  transition: all 0.3s ease;
+  letter-spacing: 0.5px;
+}
+
+.btn-reserva:hover {
+  transform: scale(1.07);
+  background: linear-gradient(135deg, #00d8db, #00a6ad);
+  box-shadow: 0 6px 16px rgba(0, 196, 199, 0.45);
 }
